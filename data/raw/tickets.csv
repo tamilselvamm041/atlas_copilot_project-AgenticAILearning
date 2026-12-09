@@ -1,0 +1,31 @@
+id,text
+1001,VPN drops every 10 minutes since the 2.4 update. Priya in Finance can't finish month-end close.
+1002,Payroll system shows the wrong bank account for 40 employees after yesterday's migration. Salaries run Friday.
+1003,Printer on floor 3 (HP LaserJet M507) jams on every double-sided job.
+1004,Customer Acme Ltd was charged twice for invoice INV-2207. They want a refund today.
+1005,Outlook crashes when opening attachments larger than 10 MB. Happens to Rahul and two others.
+1006,"Das VPN bricht alle zehn Minuten ab, seit dem Update auf Version 2.4."
+1007,New joiner Meera has no access to Jira or Confluence. Start date was Monday.
+1008,The checkout page returns HTTP 500 for all users in the EU region. Revenue impact is ongoing.
+1009,Teams calls freeze after 20 minutes on the Wi-Fi in building B.
+1010,Please reset MFA for Arjun; he lost his phone.
+1011,Billing dashboard shows last month's figures instead of this month's for customer Globex.
+1012,SSO login loops back to the login page in Chrome but works in Firefox.
+1013,"Laptop battery swells on Dell Latitude 7420, asset LT-4471. User reports it is hot."
+1014,"Export to CSV in the reporting tool cuts off after 10,000 rows."
+1015,All production databases are unreachable. Incident declared. Every customer is affected.
+1016,Request to add the marketing team to the shared drive 'Campaigns 2026'.
+1017,Customer Initech reports that invoices are emailed with a blank PDF attachment.
+1018,Password reset emails arrive after 30 minutes instead of instantly.
+1019,Zoom room in Mumbai office has no audio from the ceiling mics.
+1020,API rate limit errors (429) from the payments provider since 09:00; orders are queuing.
+1021,Can someone explain how to book annual leave in the new HR portal?
+1022,Antivirus flags our internal build tool as malware and deletes it on developer laptops.
+1023,Wi-Fi guest network password needs changing for the quarterly rotation.
+1024,The mobile app crashes on Android 15 when the user taps 'Pay now'.
+1025,Customer Umbrella Corp cannot download their contract from the portal: 403 Forbidden.
+1026,Shared calendar for the support rota stopped syncing to phones.
+1027,Disk space on build server BLD-02 is at 98%; nightly builds failed.
+1028,Need a licence for Adobe Acrobat Pro for Sanjay in Legal.
+1029,Report emails from the BI tool go to spam for all external recipients.
+1030,Office door badge readers on floor 5 reject every card since this morning.

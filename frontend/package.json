@@ -1,0 +1,53 @@
+{
+  "name": "atlas-frontend-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "size": "npm run build && size-limit",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "generate:client": "npx --yes --package=openapi-typescript@7.13.0 --package=typescript@5.9.3 openapi-typescript openapi.json --output src/api/schema.d.ts",
+    "demo_example": "tsx playground/demo_example.ts",
+    "warmup": "tsx playground/warmup.ts",
+    "try2": "tsx playground/try2.ts"
+  },
+  "devDependencies": {
+    "@size-limit/file": "^14.3.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "msw": "^2.15.0",
+    "size-limit": "^14.3.0",
+    "tsx": "^4.20.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-query": "^5.108.6",
+    "@tanstack/react-virtual": "^3.14.32",
+    "openapi-fetch": "^0.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "tailwindcss": "^4.3.5"
+  },
+  "size-limit": [
+    {
+      "path": "dist/assets/index-*.js",
+      "limit": "120 KB"
+    },
+    {
+      "path": "dist/assets/*.js",
+      "limit": "350 KB"
+    }
+  ]
+}
