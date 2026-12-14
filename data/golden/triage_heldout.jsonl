@@ -1,0 +1,10 @@
+{"id":"h01","split":"heldout","input":"The CRM shows error 500 for the whole sales team, 25 people.","expected":{"severity":"urgent","team":"software"}}
+{"id":"h02","split":"heldout","input":"Wi-Fi in meeting room B is slow but usable.","expected":{"severity":"medium","team":"network"}}
+{"id":"h03","split":"heldout","input":"How do I change my password?","expected":{"severity":"low","team":"identity"}}
+{"id":"h04","split":"heldout","input":"My laptop screen is cracked and I can't see anything.","expected":{"severity":"high","team":"hardware"}}
+{"id":"h05","split":"heldout","input":"Outlook won't open at all on my PC, so I can't read any email.","expected":{"severity":"high","team":"software"}}
+{"id":"h06","split":"heldout","input":"Building-wide network outage in the Mumbai office: nobody has internet.","expected":{"severity":"urgent","team":"network"}}
+{"id":"h07","split":"heldout","input":"Can I get Visio installed?","expected":{"severity":"low","team":"software"}}
+{"id":"h08","split":"heldout","input":"My account was disabled by mistake and I can't log in.","expected":{"severity":"high","team":"identity"}}
+{"id":"h09","split":"heldout","input":"The printer jams about once a day on long jobs.","expected":{"severity":"medium","team":"hardware"}}
+{"id":"h10","split":"heldout","input":"Need help with something when you have time.","expected":{"severity":"low","team":null}}

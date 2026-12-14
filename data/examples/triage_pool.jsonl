@@ -1,0 +1,6 @@
+{"input":"Please take a look at something for me when you can.","label":"low","output":"{\"severity\": \"low\", \"team\": null}"}
+{"input":"Office-wide VPN outage: no one can connect remotely.","label":"urgent","output":"{\"severity\": \"urgent\", \"team\": \"network\"}"}
+{"input":"The printer says offline and I must print a signed contract in the next hour.","label":"high","output":"{\"severity\": \"high\", \"team\": \"hardware\"}"}
+{"input":"Chrome is a bit slow on my laptop.","label":"medium","output":"{\"severity\": \"medium\", \"team\": \"software\"}"}
+{"input":"How do I add a signature in Outlook?","label":"low","output":"{\"severity\": \"low\", \"team\": \"software\"}"}
+{"input":"My MFA app was reset and I can't sign in anymore.","label":"high","output":"{\"severity\": \"high\", \"team\": \"identity\"}"}

@@ -1,0 +1,10 @@
+Answer using only the sources below.
+Cite every claim with its source number, like [2].
+If the sources do not contain the answer, set found to false and say:
+I can't find this in the knowledge base.
+
+{% for h in hits %}
+<source id="{{ loop.index }}" title="{{ h.chunk.meta.title }}">{{ h.chunk.text }}</source>
+{% endfor %}
+
+<question>{{ question }}</question>

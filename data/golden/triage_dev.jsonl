@@ -1,0 +1,20 @@
+{"id":"t01","split":"dev","input":"VPN drops every 10 minutes since the 2.4 update. I can still work between drops.","expected":{"severity":"medium","team":"network"}}
+{"id":"t02","split":"dev","input":"Nobody on the 4th floor can connect to Wi-Fi. About 60 people cannot work.","expected":{"severity":"urgent","team":"network"}}
+{"id":"t03","split":"dev","input":"How do I set up an out-of-office reply in Outlook?","expected":{"severity":"low","team":"software"}}
+{"id":"t04","split":"dev","input":"I'm locked out after too many password attempts and can't log in at all.","expected":{"severity":"high","team":"identity"}}
+{"id":"t05","split":"dev","input":"My laptop won't power on. I can't do any work today.","expected":{"severity":"high","team":"hardware"}}
+{"id":"t06","split":"dev","input":"The printer on floor 3 prints faded pages. Still readable.","expected":{"severity":"medium","team":"hardware"}}
+{"id":"t07","split":"dev","input":"SSO login fails for the whole company since 9am. No one can open email or Jira.","expected":{"severity":"urgent","team":"identity"}}
+{"id":"t08","split":"dev","input":"Excel takes about a minute to open large files, but it works.","expected":{"severity":"medium","team":"software"}}
+{"id":"t09","split":"dev","input":"Can I get a second monitor for my desk?","expected":{"severity":"low","team":"hardware"}}
+{"id":"t10","split":"dev","input":"Please call me back about an issue, no rush.","expected":{"severity":"low","team":null}}
+{"id":"t11","split":"dev","input":"The payroll app crashes on submit for everyone in Finance. Salaries are due today.","expected":{"severity":"urgent","team":"software"}}
+{"id":"t12","split":"dev","input":"MFA codes arrive about two minutes late. I can still sign in.","expected":{"severity":"medium","team":"identity"}}
+{"id":"t13","split":"dev","input":"My keyboard's spacebar sticks sometimes.","expected":{"severity":"medium","team":"hardware"}}
+{"id":"t14","split":"dev","input":"DNS lookups fail for all users in the Pune office; no websites load.","expected":{"severity":"urgent","team":"network"}}
+{"id":"t15","split":"dev","input":"I need access to the Finance shared drive for a new project.","expected":{"severity":"low","team":"identity"}}
+{"id":"t16","split":"dev","input":"Teams crashes every time I share my screen. I have a client call in an hour and can't present.","expected":{"severity":"high","team":"software"}}
+{"id":"t17","split":"dev","input":"My docking station doesn't detect my monitors; I'm using the laptop screen for now.","expected":{"severity":"medium","team":"hardware"}}
+{"id":"t18","split":"dev","input":"Which VPN client version should I install?","expected":{"severity":"low","team":"network"}}
+{"id":"t19","split":"dev","input":"The password reset link expired before I could use it and I'm blocked from logging in.","expected":{"severity":"high","team":"identity"}}
+{"id":"t20","split":"dev","input":"My mouse double-clicks when I click once.","expected":{"severity":"medium","team":"hardware"}}

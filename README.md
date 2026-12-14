@@ -84,6 +84,22 @@ uv run python playground/generate_log_file.py
 uv run python playground/log_traige.py ..\data\support.log
 ```
 
+The Day 11 Try it 1 embedding comparison uses `text-embedding-3-small` and
+requires `ATLAS_LLM_API_KEY` or `OPENAI_API_KEY` in `backend/.env`:
+
+```powershell
+Set-Location backend
+uv run python playground/day11_try_it_1_embeddings.py
+```
+
+The Day 11 Lab 11 Mini-RAG loads `data/corpus.jsonl`, chunks the published
+documents, and performs normalized cosine retrieval with metadata filters:
+
+```powershell
+Set-Location backend
+uv run python -m atlas.rag.ingest
+```
+
 ## Frontend routes and demo sign-in
 
 The frontend provides `/`, `/documents`, `/documents/:docId`, `/login`,
