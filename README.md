@@ -100,6 +100,105 @@ Set-Location backend
 uv run python -m atlas.rag.ingest
 ```
 
+The combined Day 12/13 Chroma retriever uses ChromaDB directly with OpenAI
+`text-embedding-3-small`. It also sends traces to the `atlas-copilot` LangSmith
+agent's `local` environment. Configure `ATLAS_LLM_API_KEY` or
+`OPENAI_API_KEY`, and add `LANGSMITH_API_KEY` to `backend/.env`; the LangSmith
+endpoint, agent ID, environment, and tracing flag are already set there. The
+`atlas-copilot` agent must exist in the LangSmith workspace:
+
+```powershell
+Set-Location backend
+uv run python playground/day12_day13_chroma_openai_retriever.py
+```
+
+Day 12 Lab 12 evaluates the same 40 labeled cases against dense, hybrid,
+reranked, rewritten, and HyDE retrieval. It prints a measured table in the
+page-39 format and writes detailed results to `backend/eval/report.json` and
+`backend/eval/REPORT.md`. The answer model uses `ATLAS_LLM_API_KEY` or
+`OPENAI_API_KEY`; set `ATLAS_JUDGE_MODEL` to a different model family for
+faithfulness and relevance judging (defaults to `gpt-4.1-mini`). Optional judge credentials are
+`ATLAS_JUDGE_API_KEY` and `ATLAS_JUDGE_BASE_URL`. Add these settings to
+`backend/.env` before running the full evaluation.
+
+```powershell
+Set-Location backend
+uv run python -m atlas.eval.run_eval
+```
+
+For a quick smoke run, use `uv run python -m atlas.eval.run_eval --limit 2`;
+smoke-run scores are not final eval results.
+
+Day 13 Try its 1-3 are a standalone playground demo of runnable methods,
+parallel and routed LCEL chains, structured intent output, answer streaming,
+and a `get_ticket` tool round trip. It runs with fake models by default and
+does not make API calls:
+
+```powershell
+Set-Location backend
+uv run python playground/day13_try_it_1_to_3.py
+```
+
+Pass `--live` to run the chat examples using the configured model in
+`backend/.env`; this makes model API calls.
+
+The standalone ticket RAG ingests every `id,text` row from
+`data/raw/tickets.csv` into its own persistent Chroma collection using cosine
+similarity and Sentence Transformers embeddings. It retrieves candidates,
+reranks them with a Hugging Face cross-encoder, and uses the configured chat
+model to answer the command-line query. Run `uv sync` once from `backend`;
+the first run downloads the embedding and reranker models and requires an LLM
+key in `backend/.env`:
+
+```powershell
+Set-Location backend
+uv run python playground/ticket_rag_v2.py "Which tickets mention VPN connection problems?"
+```
+
+Use `--csv path\to\tickets.csv` to provide another CSV with `id` and `text`
+columns. The index is stored separately at `backend/.cache/ticket_rag_v2_chroma`.
+
+The callback-based variant uses its own Chroma collection and disables
+LangSmith/LangChain tracing. It logs token counts and an estimated USD cost
+for supported model names to `backend/.cache/ticket_rag_costs.jsonl`:
+
+```powershell
+Set-Location backend
+uv run python playground/ticket_rag_callback_costlogger.py "Which tickets mention VPN connection problems?"
+```
+
+Update the script's example model rates if provider pricing changes. Unknown
+models or missing token-usage data are logged without a cost estimate.
+
+The traced variant first classifies account-access queries and returns a
+generic LLM response for those; other queries use Chroma retrieval, cross-encoder
+reranking, and a grounded LLM response. A named `RunnableBranch` selects the
+path, and a deterministic final runnable checks that the answer is non-empty
+and that any ticket citations came from retrieved results. LangChain runs are
+sent to the `atlas-copilot` agent's `local` environment using the LangSmith
+settings in `backend/.env`. Trace inputs and outputs are hidden because ticket
+records can contain personal information.
+
+```powershell
+Set-Location backend
+uv run python playground/ticket_rag_langsmith_tracing.py "Which tickets mention VPN connection problems?"
+```
+
+For an overall cost comparison, run the same query once with the higher-cost
+`gpt-5.1` classifier and once with the cheaper `gpt-4o-mini` classifier. The
+reported totals include both the classifier and the answer model, so comparison
+mode makes two answer-model calls:
+
+```powershell
+uv run python playground/ticket_rag_langsmith_tracing.py "Which tickets mention VPN connection problems?" --compare-classifiers
+```
+
+The script defaults to `gpt-4o-mini` for a single run. Override it with
+`--classifier-model`; comparison models can be changed with
+`--expensive-classifier-model` and `--cheap-classifier-model`. `gpt-5.1-mini`
+is not included in the current pricing table, so the comparison uses `gpt-5.1`.
+Cost totals are estimates based on the script's standard and cached token rates.
+
 ## Frontend routes and demo sign-in
 
 The frontend provides `/`, `/documents`, `/documents/:docId`, `/login`,
