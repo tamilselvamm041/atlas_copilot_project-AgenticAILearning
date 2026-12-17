@@ -45,19 +45,19 @@ export function Chatbot({ transport }: ChatbotProps) {
 
   return (
     <section
-      className="overflow-hidden rounded-card border border-slate-200/80 bg-panel shadow-card"
+      className="overflow-hidden rounded-card border border-slate-200/80 bg-white shadow-card"
       aria-labelledby="chat-title"
     >
-      <header className="flex items-center gap-3 bg-ink px-5 py-4 text-white sm:px-7">
-        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-lg">
-          AI
+      <header className="flex items-center gap-3 bg-gradient-to-r from-slate-950 to-indigo-950 px-5 py-4 text-white sm:px-7">
+        <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-lg font-bold">
+          A
         </div>
         <div>
-          <h2 id="chat-title" className="font-semibold">
+          <h2 id="chat-title" className="font-bold">
             Chat with Atlas
           </h2>
           <p className="text-xs text-white/65">
-            Messages are sent to the configured model through the backend.
+            Your AI support assistant
           </p>
         </div>
         <span className="ml-auto size-2.5 rounded-full bg-emerald-400" aria-label="Chat ready" />
@@ -69,16 +69,31 @@ export function Chatbot({ transport }: ChatbotProps) {
         aria-relevant="additions text"
       >
         {state.messages.length === 0 ? (
-          <div className="grid min-h-60 place-items-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-center">
+          <div className="grid min-h-60 place-items-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-5 text-center sm:p-6">
             <div>
-              <div className="mx-auto mb-3 grid size-12 place-items-center rounded-2xl bg-accent-soft text-xl text-accent">
+              <div className="mx-auto mb-3 grid size-12 place-items-center rounded-2xl bg-accent-soft text-xl font-bold text-accent">
                 ✦
               </div>
               <h3 className="font-semibold">Start a conversation</h3>
               <p className="mt-1 max-w-sm text-sm leading-6 text-muted">
-                Ask about a support issue, a workflow, or anything you are
-                learning.
+                Ask about a support issue or choose a question to get started.
               </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {[
+                  "My VPN disconnects every 10 minutes",
+                  "I cannot access my account",
+                  "How do I reset my password?",
+                ].map((suggestion) => (
+                  <button
+                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-accent"
+                    key={suggestion}
+                    onClick={() => setDraft(suggestion)}
+                    type="button"
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         ) : (
@@ -91,7 +106,7 @@ export function Chatbot({ transport }: ChatbotProps) {
                 <div
                   className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-6 ${
                     message.role === "user"
-                      ? "rounded-br-md bg-accent text-white"
+                      ? "rounded-br-md bg-indigo-600 text-white shadow-sm shadow-indigo-200"
                       : "rounded-bl-md border border-slate-200 bg-slate-50 text-ink"
                   }`}
                 >
@@ -167,7 +182,7 @@ export function Chatbot({ transport }: ChatbotProps) {
             disabled={state.status === "sending"}
           />
           <button
-            className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
             type="submit"
             disabled={state.status === "sending"}
           >
@@ -183,7 +198,7 @@ export function Chatbot({ transport }: ChatbotProps) {
           </p>
         </div>
         <p className="mt-2 text-right text-xs text-muted">
-          Keep your API key on the server. Never add it to frontend code.
+          Review important guidance before sharing it with a customer.
         </p>
       </form>
     </section>

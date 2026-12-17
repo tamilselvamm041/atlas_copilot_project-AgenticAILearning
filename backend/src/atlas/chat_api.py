@@ -11,11 +11,15 @@ from typing import Annotated, Literal, Self
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from openai import APIError, AsyncOpenAI
 from pydantic import BaseModel, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from atlas.ingest.docs_api import router as documents_router
+from atlas.ticket_agent import CHECKPOINT_PATH
+from atlas.ticket_agent import build_graph as build_ticket_agent_graph
+from atlas.tickets_api import router as tickets_router
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 SYSTEM_PROMPT = (
@@ -30,6 +34,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=BACKEND_ROOT / ".env",
         env_prefix="ATLAS_",
+        extra="ignore",
     )
 
     atlas_llm_api_key: SecretStr | None = Field(
@@ -105,8 +110,13 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.llm_client = client
     app.state.llm_model = settings.llm_model
     try:
-        yield
+        CHECKPOINT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        async with AsyncSqliteSaver.from_conn_string(str(CHECKPOINT_PATH)) as saver:
+            await saver.setup()
+            app.state.ticket_agent_graph = build_ticket_agent_graph(saver)
+            yield
     finally:
+        app.state.ticket_agent_graph = None
         await client.close()
 
 
@@ -121,6 +131,7 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
 )
 app.include_router(documents_router)
+app.include_router(tickets_router)
 
 
 def event_frame(event: str, data: dict[str, str]) -> str:

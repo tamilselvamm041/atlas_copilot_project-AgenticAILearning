@@ -194,23 +194,30 @@ export function ServerStreamPanel() {
 
   return (
     <section
-      className="rounded-card border border-slate-200/80 bg-panel p-5 shadow-card sm:p-7"
+      className="rounded-card border border-slate-200/80 bg-white p-5 shadow-card sm:p-7"
       aria-labelledby="server-stream-title"
     >
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
-        Lab 8 · Wire it up & stream it
-      </p>
-      <h2 id="server-stream-title" className="mt-1 text-xl font-bold">
-        Atlas streaming chat
-      </h2>
-      <p className="mt-1 text-sm text-muted">
-        Chat with the configured Atlas model. The response streams directly
-        from the FastAPI backend, and partial text stays visible if a request
-        fails.
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
+            Real-time assistant
+          </p>
+          <h2 id="server-stream-title" className="mt-1 text-xl font-bold tracking-tight">
+            Chat with Atlas
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
+            Get help as it happens. Atlas streams its response so you can follow
+            along while it is being generated.
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-positive">
+          <span className="size-1.5 rounded-full bg-emerald-500" />
+          Live
+        </span>
+      </div>
 
       <div
-        className="mt-5 max-h-96 min-h-48 space-y-4 overflow-y-auto rounded-xl border border-slate-200 bg-white p-4"
+        className="mt-5 max-h-[28rem] min-h-48 space-y-4 overflow-y-auto rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3 sm:p-4"
         role="log"
         aria-live="polite"
         aria-relevant="additions text"
@@ -278,7 +285,7 @@ export function ServerStreamPanel() {
             disabled={state === "streaming"}
           />
           <button
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
             type="submit"
             disabled={state === "streaming"}
           >
@@ -286,7 +293,7 @@ export function ServerStreamPanel() {
           </button>
           {state === "streaming" && (
             <button
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-ink"
+              className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-slate-50"
               type="button"
               onClick={cancelStream}
             >
@@ -318,7 +325,7 @@ export function ServerStreamPanel() {
             {failureMessage}
           </p>
           <button
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-ink"
+            className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-slate-50"
             type="button"
             onClick={() => void startStream("", true)}
           >

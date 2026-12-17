@@ -54,7 +54,7 @@ function VirtualizedEvents() {
           <div
             aria-posinset={item.index + 1}
             aria-setsize={rows.length}
-            className="absolute left-0 top-0 flex h-11 w-full items-center border-b border-slate-100 px-4 text-sm text-ink"
+            className="absolute left-0 top-0 flex h-11 w-full items-center border-b border-slate-100 bg-white/80 px-4 text-sm text-ink"
             key={row.id}
             role="listitem"
             style={{ transform: `translateY(${item.start}px)` }}
@@ -80,7 +80,7 @@ function VirtualizedEvents() {
           </p>
         </div>
         <button
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+          className="rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700"
           onClick={measureRender}
           type="button"
         >
@@ -96,7 +96,7 @@ function VirtualizedEvents() {
       <Profiler id="virtualized-support-events" onRender={handleRender}>
         <div
           aria-label="10,000 support events"
-          className="relative mt-4 h-[28rem] overflow-auto rounded-xl border border-slate-200"
+          className="relative mt-4 h-[28rem] overflow-auto rounded-2xl border border-slate-200/80 bg-white shadow-inner"
           ref={scrollElementRef}
           role="list"
           style={{ contain: "strict" }}
@@ -119,17 +119,17 @@ function VirtualizedEvents() {
 export function PerformancePage() {
   return (
     <>
-      <header className="rounded-card border border-white/80 bg-gradient-to-br from-white to-accent-soft p-6 shadow-card sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
-          Try it 2 · split and measure
+      <header className="rounded-card border border-white/80 bg-white p-6 shadow-card sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
+          Workspace insights
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">
           Frontend performance
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          The chat route is loaded on demand. This page uses list virtualization
-          and React Profiler to measure an update without mounting all 10,000
-          rows.
+          Explore how the workspace stays responsive with large activity feeds.
+          Only visible events are rendered, and the profiler measures an update
+          on demand.
         </p>
       </header>
       <VirtualizedEvents />

@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { API_BASE_URL } from "../api";
 import {
   useClearDocuments,
   useCreateDocument,
@@ -62,29 +61,30 @@ export function DocumentsPanel({
 
   return (
     <section
-      className="rounded-card border border-slate-200/80 bg-panel p-5 shadow-card sm:p-7"
+      className="rounded-card border border-slate-200/80 bg-white p-5 shadow-card sm:p-7"
       aria-labelledby="documents-title"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
-            Direct backend request
+            Support library
           </p>
           <h2 id="documents-title" className="mt-1 text-xl font-bold">
-            Atlas documents
+            Documents
           </h2>
-          <p className="mt-1 text-sm text-muted">
-            Loaded from the backend at {API_BASE_URL}/documents
+          <p className="mt-1 max-w-xl text-sm leading-6 text-muted">
+            Organize the guides and references your team uses to resolve
+            support questions.
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           {documentsQuery.isSuccess && (
-            <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
+            <span className="rounded-full border border-indigo-100 bg-accent-soft px-3 py-1.5 text-xs font-bold text-accent">
               {documents.length} {documents.length === 1 ? "document" : "documents"}
             </span>
           )}
           <button
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-ink disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-ink transition hover:border-indigo-200 hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-60"
             type="button"
             onClick={() => void handleRefresh()}
             disabled={
@@ -100,7 +100,7 @@ export function DocumentsPanel({
                 : "Refresh"}
           </button>
           <button
-            className="rounded-lg border border-negative/30 bg-negative-soft px-3 py-2 text-sm font-semibold text-negative disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-xl border border-negative/20 bg-negative-soft px-3.5 py-2.5 text-xs font-bold text-negative transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60"
             type="button"
             onClick={handleClearDocuments}
             disabled={
@@ -134,7 +134,7 @@ export function DocumentsPanel({
         </p>
       )}
       {documentsQuery.isSuccess && (
-        <p className="mt-3 text-xs text-muted" role="status" aria-live="polite">
+        <p className="mt-3 text-xs font-medium text-muted" role="status" aria-live="polite">
           {feedback === "refreshed"
             ? "Documents refreshed successfully."
             : feedback === "cleared"
@@ -163,14 +163,19 @@ export function DocumentsPanel({
       )}
 
       <form
-        className="mt-5 grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2"
+        className="mt-5 grid gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 sm:grid-cols-2 sm:p-5"
         onSubmit={handleCreateDocument}
       >
-        <h3 className="font-semibold sm:col-span-2">Add a document</h3>
+        <div className="sm:col-span-2">
+          <h3 className="font-bold">Add a document</h3>
+          <p className="mt-1 text-xs leading-5 text-muted">
+            Start with a clear title and choose the source type.
+          </p>
+        </div>
         <label className="grid gap-1 text-sm font-medium">
           Title
           <input
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+            className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 font-normal shadow-sm"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             minLength={3}
@@ -181,7 +186,7 @@ export function DocumentsPanel({
         <label className="grid gap-1 text-sm font-medium">
           Source
           <select
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+            className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 font-normal shadow-sm"
             value={source}
             onChange={(event) =>
               setSource(event.target.value as DocumentSource)
@@ -198,7 +203,7 @@ export function DocumentsPanel({
           </select>
         </label>
         <button
-          className="w-fit rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-fit rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
           type="submit"
           disabled={createDocument.isPending}
         >
@@ -207,22 +212,22 @@ export function DocumentsPanel({
       </form>
 
       {documentsQuery.isSuccess && documents.length === 0 && (
-        <p className="mt-5 rounded-xl bg-slate-50 px-4 py-3 text-sm text-muted">
+        <p className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center text-sm text-muted">
           The API responded successfully, but there are no documents yet.
         </p>
       )}
       {documentsQuery.isSuccess && documents.length > 0 && (
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-5 grid gap-3 md:grid-cols-2">
           {documents.map((document) => (
             <li
               key={document.id}
-              className="rounded-xl border border-slate-200 bg-white p-4"
+            className="card-lift rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm"
             >
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-semibold">
+              <h3 className="font-bold">
                   {linkDocumentTitles ? (
                     <Link
-                      className="text-accent hover:underline"
+                    className="transition hover:text-accent hover:underline"
                       to={`/documents/${encodeURIComponent(document.id)}`}
                     >
                       {document.title}
@@ -231,7 +236,7 @@ export function DocumentsPanel({
                     document.title
                   )}
                 </h3>
-                <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs text-muted">
+                <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted">
                   {document.source}
                 </span>
               </div>

@@ -30,7 +30,7 @@ class DocumentLookupErrorBoundary extends Component<
 
       return (
         <section
-          className="rounded-card border border-negative/20 bg-panel p-5 shadow-card sm:p-7"
+          className="rounded-card border border-negative/20 bg-white p-5 shadow-card sm:p-7"
           aria-labelledby="document-lookup-title"
         >
           <h2 id="document-lookup-title" className="text-xl font-bold">
@@ -40,7 +40,7 @@ class DocumentLookupErrorBoundary extends Component<
             {message}
           </p>
           <button
-            className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700"
             type="button"
             onClick={() => {
               this.props.onReset();
@@ -72,25 +72,25 @@ export function DocumentLookupPanel() {
     <QueryErrorResetBoundary>
       {({ reset }) => (
         <section
-          className="rounded-card border border-slate-200/80 bg-panel p-5 shadow-card sm:p-7"
+          className="rounded-card border border-slate-200/80 bg-white p-5 shadow-card sm:p-7"
           aria-labelledby="document-lookup-title"
         >
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
-            Try it 4 · Cancel and recover
+            Quick access
           </p>
           <h2 id="document-lookup-title" className="mt-1 text-xl font-bold">
             Document lookup
           </h2>
-          <p className="mt-1 text-sm text-muted">
-            Load one document by ID. Submitting another ID cancels the previous
-            request, and requests time out after 3 seconds.
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">
+            Jump straight to a guide by selecting it from the library. Your
+            previous lookup is cancelled when you choose another document.
           </p>
 
-          <form className="mt-5 flex flex-wrap gap-3" onSubmit={handleSubmit}>
-            <label className="grid min-w-56 flex-1 gap-1 text-sm font-medium">
+          <form className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={handleSubmit}>
+            <label className="grid min-w-56 flex-1 gap-1.5 text-sm font-semibold">
               Select a document
               <select
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"
+                className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 font-normal shadow-sm"
                 value={requestedId}
                 onChange={(event) => setRequestedId(event.target.value)}
                 disabled={!documentsQuery.isSuccess || documents.length === 0}
@@ -105,7 +105,7 @@ export function DocumentLookupPanel() {
               </select>
             </label>
             <button
-              className="self-end rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 sm:shrink-0"
               type="submit"
               disabled={!requestedId}
             >
@@ -113,7 +113,7 @@ export function DocumentLookupPanel() {
             </button>
           </form>
           {documentsQuery.isSuccess && documents.length === 0 && (
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 rounded-xl bg-slate-50 p-4 text-sm text-muted">
               No documents are available to look up yet.
             </p>
           )}
@@ -142,10 +142,10 @@ function DocumentLookupResult({ documentId }: { documentId: string }) {
         </p>
       )}
       {documentQuery.isSuccess && (
-        <article className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+        <article className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <h3 className="font-semibold">{documentQuery.data.title}</h3>
-            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-muted">
+            <h3 className="font-bold">{documentQuery.data.title}</h3>
+            <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted">
               {documentQuery.data.source}
             </span>
           </div>

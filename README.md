@@ -44,6 +44,12 @@ backend directly, and the backend allows CORS requests from
 `http://localhost:5173` and `http://127.0.0.1:5173`. If Vite uses a different
 port, add that frontend origin to the backend's `allow_origins` list.
 
+Open the **Tickets** page in the frontend to run the LangGraph ticket-answer
+review end to end. Submit a ticket question, review the draft, and approve,
+reject, or provide verified details for an unknown ticket. The active thread ID
+is saved in the browser so a pending approval can be restored after refresh;
+graph checkpoints are stored in `backend/.cache/ticket_approval_checkpoints.sqlite`.
+
 ## Run with Docker
 
 From the repository root, build both images:
@@ -141,6 +147,37 @@ uv run python playground/day13_try_it_1_to_3.py
 
 Pass `--live` to run the chat examples using the configured model in
 `backend/.env`; this makes model API calls.
+
+Day 14's hand-built agent uses the OpenAI SDK directly and implements the
+tool-call loop, tool dispatch, decision log, and step budget itself. Its
+default offline run handles this goal: “T-1042: the VPN drops every 10 minutes.
+What fix does the knowledge base recommend, and how many SLA minutes remain?”
+It runs `search_kb`, `lookup_tickets`, and `calculator`, then deliberately
+logs a `budget_exceeded` event with `reason=max_steps` when the three-call
+budget is reached. It responds with a deterministic fallback built only from
+successful tool results. The offline demo requires no API key. Use `--live` to
+run the goal through the configured model in `backend/.env`:
+
+```powershell
+Set-Location backend
+uv run python playground/day14_handbuilt_agent.py
+uv run python playground/day14_handbuilt_agent.py --live --max-steps 8
+```
+
+The LangGraph ticket approval demo looks up a sample ticket and pauses at a
+human-approval node. Its async SQLite checkpointer stores the pending state in
+`backend/.cache/ticket_approval_checkpoints.sqlite`. Reuse the same thread ID
+with `--feedback` in a later run to resume it. Unknown ticket IDs pause and ask
+the reviewer for verified details:
+
+```powershell
+Set-Location backend
+uv run python playground/ticket_human_approval_agent.py --thread-id ticket-demo-1 --ticket-id T-9999 --question "Can you update me?"
+uv run python playground/ticket_human_approval_agent.py --thread-id ticket-demo-1 --feedback "Verified: ticket is open, priority P2."
+```
+
+For a known ticket, the feedback can be `approve`, `reject`, or replacement
+wording.
 
 The standalone ticket RAG ingests every `id,text` row from
 `data/raw/tickets.csv` into its own persistent Chroma collection using cosine

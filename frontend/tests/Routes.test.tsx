@@ -1,5 +1,5 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -38,6 +38,28 @@ function renderRoutes(path: string) {
 }
 
 describe("application routes", () => {
+  it("opens the responsive navigation and routes to the knowledge base", async () => {
+    const user = userEvent.setup();
+    renderRoutes("/tickets");
+
+    await user.click(
+      screen.getByRole("button", { name: "Open navigation" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Close navigation" }),
+    ).toHaveAttribute("aria-expanded", "true");
+
+    await user.click(
+      within(
+        screen.getByRole("navigation", { name: "Mobile navigation" }),
+      ).getByRole("link", { name: "Knowledge base" }),
+    );
+    expect(screen.getByTestId("current-path")).toHaveTextContent("/documents");
+    expect(
+      screen.getByRole("button", { name: "Open navigation" }),
+    ).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("redirects unauthenticated chat visits to sign-in and returns after login", async () => {
     const user = userEvent.setup();
     const fetchMock = vi.fn<typeof fetch>(async (input, init) => {

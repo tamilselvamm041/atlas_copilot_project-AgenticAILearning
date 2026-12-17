@@ -220,6 +220,74 @@ def test_clear_documents_deletes_all_documents(
         assert client.get("/documents").json() == []
 
 
+def test_ticket_agent_api_resumes_approved_thread(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
+) -> None:
+    fake_provider(monkeypatch)
+    monkeypatch.setattr(chat_api, "CHECKPOINT_PATH", tmp_path / "ticket-agent.sqlite")
+
+    with TestClient(chat_api.app) as client:
+        started = client.post(
+            "/api/tickets/agent",
+            json={
+                "thread_id": "known-ticket-ui-test",
+                "ticket_id": "T-1042",
+                "question": "How much time remains?",
+            },
+        )
+        assert started.status_code == 200
+        assert started.json()["status"] == "awaiting_approval"
+        assert started.json()["approval"]["ticket_found"] is True
+
+        restored = client.get("/api/tickets/agent/known-ticket-ui-test")
+        assert restored.status_code == 200
+        assert restored.json()["status"] == "awaiting_approval"
+
+        resumed = client.post(
+            "/api/tickets/agent/known-ticket-ui-test/feedback",
+            json={"feedback": "approve"},
+        )
+        assert resumed.status_code == 200
+        assert resumed.json()["status"] == "completed"
+        assert "280 SLA minutes remain" in resumed.json()["answer"]
+
+        completed = client.get("/api/tickets/agent/known-ticket-ui-test")
+        assert completed.status_code == 200
+        assert completed.json()["status"] == "completed"
+
+
+def test_ticket_agent_api_requires_feedback_for_unknown_ticket(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
+) -> None:
+    fake_provider(monkeypatch)
+    monkeypatch.setattr(chat_api, "CHECKPOINT_PATH", tmp_path / "unknown-ticket.sqlite")
+
+    with TestClient(chat_api.app) as client:
+        started = client.post(
+            "/api/tickets/agent",
+            json={
+                "thread_id": "unknown-ticket-ui-test",
+                "ticket_id": "T-9999",
+                "question": "Can you update me?",
+            },
+        )
+        approval = started.json()["approval"]
+        assert approval["ticket_found"] is False
+        assert "verified ticket details" in approval["instructions"]
+
+        resumed = client.post(
+            "/api/tickets/agent/unknown-ticket-ui-test/feedback",
+            json={"feedback": "Verified: ticket is open with priority P2."},
+        )
+
+    assert resumed.status_code == 200
+    assert resumed.json()["status"] == "completed"
+    assert "priority P2" in resumed.json()["answer"]
+    assert "not been independently verified" in resumed.json()["answer"]
+
+
 @pytest.mark.parametrize("source", ["word", "pdf", "excel", "powerpoint", "text"])
 def test_documents_accept_common_file_sources(
     monkeypatch: pytest.MonkeyPatch,

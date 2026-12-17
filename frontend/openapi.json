@@ -160,6 +160,141 @@
         }
       }
     },
+    "/api/tickets/agent": {
+      "post": {
+        "tags": [
+          "ticket agent"
+        ],
+        "summary": "Start Ticket Agent",
+        "operationId": "startTicketAgent",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketAgentStartRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketAgentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tickets/agent/{thread_id}": {
+      "get": {
+        "tags": [
+          "ticket agent"
+        ],
+        "summary": "Get Ticket Agent Thread",
+        "operationId": "getTicketAgentThread",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Thread Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketAgentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tickets/agent/{thread_id}/feedback": {
+      "post": {
+        "tags": [
+          "ticket agent"
+        ],
+        "summary": "Resume Ticket Agent",
+        "operationId": "resumeTicketAgent",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Thread Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketAgentFeedbackRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketAgentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "summary": "Health",
@@ -452,6 +587,131 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "TicketAgentFeedbackRequest": {
+        "properties": {
+          "feedback": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Feedback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feedback"
+        ],
+        "title": "TicketAgentFeedbackRequest"
+      },
+      "TicketAgentResponse": {
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "title": "Thread Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "awaiting_approval",
+              "completed"
+            ],
+            "title": "Status"
+          },
+          "approval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TicketApproval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "thread_id",
+          "status"
+        ],
+        "title": "TicketAgentResponse"
+      },
+      "TicketAgentStartRequest": {
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Thread Id"
+          },
+          "ticket_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Ticket Id"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Question"
+          }
+        },
+        "type": "object",
+        "required": [
+          "thread_id",
+          "ticket_id",
+          "question"
+        ],
+        "title": "TicketAgentStartRequest"
+      },
+      "TicketApproval": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "ticket_found": {
+            "type": "boolean",
+            "title": "Ticket Found"
+          },
+          "draft_answer": {
+            "type": "string",
+            "title": "Draft Answer"
+          },
+          "instructions": {
+            "type": "string",
+            "title": "Instructions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "ticket_id",
+          "question",
+          "ticket_found",
+          "draft_answer",
+          "instructions"
+        ],
+        "title": "TicketApproval"
       },
       "ValidationError": {
         "properties": {
